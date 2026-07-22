@@ -1,0 +1,124 @@
+{% extends 'quiz/adminbase.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f7fa;
+      margin-top: 80px;
+    }
+
+    h6.panel-title {
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin: 0;
+      color: #333;
+    }
+
+    .panel {
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      background-color: #fff;
+      padding: 20px;
+    }
+
+    table {
+      margin-top: 20px;
+    }
+
+    th {
+      background-color: #007bff;
+      color: #fff;
+      text-align: center;
+    }
+
+    td {
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    .btn-xs {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 5px;
+    }
+
+    .pagination-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .pagination-container .btn {
+      margin: 0 5px;
+    }
+
+    img {
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+
+<div class="container">
+  <div class="panel">
+    <h6 class="panel-title">Pending Teachers</h6>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Profile Picture</th>
+            <th>Mobile</th>
+            <th>Address</th>
+            <th>Approve</th>
+            <th>Reject</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in teachers %}
+          <tr>
+            <td>{{ t.get_name }}</td>
+            <td><img src="{% static t.profile_pic.url %}" alt="Profile Pic" height="50" width="50" /></td>
+            <td>{{ t.mobile }}</td>
+            <td>{{ t.address }}</td>
+            <td><a class="btn btn-success btn-xs" href="{% url 'approve-teacher' t.id %}"><span class="bi bi-check"></span> Approve</a></td>
+            <td><a class="btn btn-danger btn-xs" href="{% url 'reject-teacher' t.id %}"><span class="bi bi-x"></span> Reject</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Buttons -->
+    <div class="pagination-container">
+      <button class="btn btn-primary" onclick="goPrev()">Previous</button>
+      <button class="btn btn-primary" onclick="goNext()">Next</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Placeholder functions for pagination
+  function goPrev() {
+    alert('Go to previous page');
+    // Replace with actual Django pagination URL
+  }
+
+  function goNext() {
+    alert('Go to next page');
+    // Replace with actual Django pagination URL
+  }
+</script>
+
+{% endblock content %}

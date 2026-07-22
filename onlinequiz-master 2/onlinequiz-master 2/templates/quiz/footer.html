@@ -1,0 +1,69 @@
+{% load static %}
+<footer style="background: linear-gradient(180deg,#0b1220,#071025); color: #cfe9e0; padding: 36px 12px; border-radius: 24px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); margin: 20px;">
+  <!-- Font Awesome (kept as fallback in case header doesn't include it) -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <div class="container" style="max-width:1100px; margin:0 auto;">
+    <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; justify-content:space-between;">
+      <!-- About -->
+      <div style="flex:1 1 260px; min-width:220px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+          <div style="width:48px;height:48px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+                      background:linear-gradient(135deg,#10b981,#06b6d4);font-weight:800;color:white;font-size:16px;">
+            QZ
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:16px;">Online Quiz</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:2px;">Interactive quizzes for learners & teachers</div>
+          </div>
+        </div>
+
+        <p style="margin:6px 0 12px; color:rgba(255,255,255,0.8); line-height:1.6;">
+          We provide a simple, fast platform for teachers to create courses and quizzes, and for students to practice and track progress.
+        </p>
+
+        <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+          <a href="https://www.instagram.com" class="fa" aria-label="Instagram" style="background:#E1306C; color:white; padding:8px; border-radius:50%;"><i class="fa fa-instagram"></i></a>
+          <a href="https://www.linkedin.com" class="fa" aria-label="LinkedIn" style="background:#0A66C2; color:white; padding:8px; border-radius:50%;"><i class="fa fa-linkedin"></i></a>
+          <a href="https://wa.me/917046818092" class="fa" aria-label="WhatsApp" style="background:#25D366; color:white; padding:8px; border-radius:50%;"><i class="fa fa-whatsapp"></i></a>
+          <a href="mailto:contact@onlinequiz.example" class="fa" aria-label="Email" style="background:#6b7280; color:white; padding:8px; border-radius:50%;"><i class="fa fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div style="flex:0 0 180px; min-width:160px;">
+        <h4 style="margin:0 0 10px 0; font-size:15px;">Quick Links</h4>
+        <ul style="list-style:none;padding:0;margin:0;color:rgba(255,255,255,0.85);line-height:2;">
+          <li><a href="/" style="color:inherit;text-decoration:none;">Home</a></li>
+          <li><a href="/student/studentclick" style="color:inherit;text-decoration:none;">Students</a></li>
+          <li><a href="/teacher/teacherclick" style="color:inherit;text-decoration:none;">Teachers</a></li>
+          <li><a href="/aboutus" style="color:inherit;text-decoration:none;">About</a></li>
+          <li><a href="/contactus" style="color:inherit;text-decoration:none;">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact / small form -->
+      <div style="flex:0 0 280px; min-width:220px;">
+        <h4 style="margin:0 0 10px 0; font-size:15px;">Contact</h4>
+        <div style="font-size:14px;color:rgba(255,255,255,0.85);line-height:1.6;">
+          <div>Made in India</div>
+          <div style="margin-top:6px;">Email: <a href="mailto:contact@onlinequiz.example" style="color:inherit;text-decoration:none;">contact@onlinequiz.example</a></div>
+          <div style="margin-top:6px;">Phone: <a href="tel:+917046818092" style="color:inherit;text-decoration:none;">+91 70468 18092</a></div>
+        </div>
+      </div>
+    </div>
+
+    <hr style="border:none;height:1px;background:rgba(255,255,255,0.04); margin:18px 0; border-radius:4px;">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div style="font-size:14px;color:rgba(255,255,255,0.75);">
+        &copy; {% now "Y" %} Online Quiz. All rights reserved.
+      </div>
+
+      <div style="font-size:13px;color:rgba(255,255,255,0.68);">
+        <a href="/privacy" style="color:inherit;text-decoration:none;margin-right:12px;">Privacy</a>
+        <a href="/terms" style="color:inherit;text-decoration:none;">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>

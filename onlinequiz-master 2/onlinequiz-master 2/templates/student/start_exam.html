@@ -1,0 +1,210 @@
+{% extends 'student/studentbase.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ course.course_name }} | Quiz</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container {
+      max-width: 850px;
+    }
+
+    .card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .question-card {
+      display: none;
+    }
+
+    .question-card.active {
+      display: block;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .btn-custom {
+      background-color: #0d6efd;
+      color: white;
+      border-radius: 25px;
+      transition: all 0.3s;
+    }
+
+    .btn-custom:hover {
+      background-color: #0b5ed7;
+      transform: translateY(-2px);
+    }
+
+    .progress {
+      height: 10px;
+      border-radius: 5px;
+    }
+
+    .question-count {
+      font-weight: 500;
+      color: #555;
+    }
+  </style>
+</head>
+
+<div class="container py-4">
+
+  <!-- Header with timer -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-primary">{{ course.course_name }}</h2>
+    <div class="badge bg-danger fs-5 p-2" id="timer">Time: 00:00</div>
+  </div>
+
+  <form class="form" autocomplete="off" onsubmit="return validateBeforeSubmit()" action="/student/calculate-marks" method="POST">
+    {% csrf_token %}
+
+    <!-- Progress bar -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <span class="question-count">Question <span id="current-question">1</span> of {{ questions|length }}</span>
+      <div class="progress flex-grow-1 ms-3">
+        <div class="progress-bar" role="progressbar" id="progress-bar" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Questions -->
+    {% for q in questions %}
+    <div class="card mb-4 question-card {% if forloop.first %}active{% endif %}" data-index="{{ forloop.counter0 }}">
+      <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+          <h5 class="card-title">{{ forloop.counter }}. {{ q.question }}</h5>
+          <span class="text-muted">[Marks: {{ q.marks }}]</span>
+        </div>
+
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="radio" name="{{ forloop.counter }}" id="opt1_{{ forloop.counter }}" value="Option1">
+          <label class="form-check-label" for="opt1_{{ forloop.counter }}">{{ q.option1 }}</label>
+        </div>
+
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="radio" name="{{ forloop.counter }}" id="opt2_{{ forloop.counter }}" value="Option2">
+          <label class="form-check-label" for="opt2_{{ forloop.counter }}">{{ q.option2 }}</label>
+        </div>
+
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="radio" name="{{ forloop.counter }}" id="opt3_{{ forloop.counter }}" value="Option3">
+          <label class="form-check-label" for="opt3_{{ forloop.counter }}">{{ q.option3 }}</label>
+        </div>
+
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="radio" name="{{ forloop.counter }}" id="opt4_{{ forloop.counter }}" value="Option4">
+          <label class="form-check-label" for="opt4_{{ forloop.counter }}">{{ q.option4 }}</label>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+
+    <!-- Navigation Buttons -->
+    <div class="d-flex justify-content-between mt-4">
+      <button type="button" id="prevBtn" class="btn btn-outline-secondary" disabled>← Previous</button>
+      <button type="button" id="nextBtn" class="btn btn-custom">Next →</button>
+    </div>
+
+    <!-- Submit Button (last page only) -->
+    <div class="text-center mt-4">
+      <button type="submit" id="submitBtn" class="btn btn-success px-5 py-2" style="display:none;">Submit Quiz</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Timer setup
+  const totalMinutes = {{ questions|length }};
+  let timeLeft = totalMinutes * 60;
+  const timerEl = document.getElementById('timer');
+
+  function updateTimer() {
+    if (timeLeft <= 0) {
+      alert("Time is up! Submitting quiz automatically.");
+      document.querySelector("form").submit();
+      return;
+    }
+    const minutes = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+    const seconds = (timeLeft % 60).toString().padStart(2, '0');
+    timerEl.innerText = `Time: ${minutes}:${seconds}`;
+    timeLeft--;
+  }
+  setInterval(updateTimer, 1000);
+
+  // Pagination logic
+  const cards = document.querySelectorAll('.question-card');
+  const nextBtn = document.getElementById('nextBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const submitBtn = document.getElementById('submitBtn');
+  const currentQ = document.getElementById('current-question');
+  const progressBar = document.getElementById('progress-bar');
+  const total = cards.length;
+  let currentIndex = 0;
+
+  function showQuestion(index) {
+    cards.forEach((card, i) => card.classList.toggle('active', i === index));
+    currentQ.textContent = index + 1;
+    const progress = ((index + 1) / total) * 100;
+    progressBar.style.width = progress + '%';
+
+    prevBtn.disabled = index === 0;
+    nextBtn.style.display = index === total - 1 ? 'none' : 'inline-block';
+    submitBtn.style.display = index === total - 1 ? 'inline-block' : 'none';
+  }
+
+  function validatePage(index) {
+    const card = cards[index];
+    const radios = card.querySelectorAll('input[type="radio"]');
+    return Array.from(radios).some(r => r.checked);
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (!validatePage(currentIndex)) {
+      alert("Please select an answer before going to the next question.");
+      return;
+    }
+    if (currentIndex < total - 1) {
+      currentIndex++;
+      showQuestion(currentIndex);
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      showQuestion(currentIndex);
+    }
+  });
+
+  showQuestion(currentIndex);
+
+  // Validate before submit
+  function validateBeforeSubmit() {
+    for (let i = 0; i < total; i++) {
+      if (!validatePage(i)) {
+        alert("Please answer all questions before submitting.");
+        return false;
+      }
+    }
+    return true;
+  }
+</script>
+
+{% endblock content %}

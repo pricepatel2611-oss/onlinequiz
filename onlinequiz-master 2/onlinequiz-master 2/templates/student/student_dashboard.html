@@ -1,0 +1,136 @@
+{% extends 'student/studentbase.html' %}
+{% load widget_tweaks %}
+{% block content %}
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh; /* ensures footer sticks to bottom */
+    }
+
+    .content-wrapper {
+      flex: 1; /* pushes footer down */
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dashboard-wrapper {
+      flex: 1;
+      margin-top: 40px;
+      margin-bottom: 40px; /* space above footer */
+    }
+
+    .dashboard-header {
+      margin-bottom: 25px;
+    }
+
+    .dashboard-header h2 {
+      font-weight: 700;
+      font-size: 24px;
+      color: #1a1a1a;
+    }
+
+    .dashboard-header p {
+      color: #555;
+      font-size: 15px;
+      margin-top: 5px;
+    }
+
+    /* Compact Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .stats-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+      text-align: left;
+      transition: transform 0.3s ease;
+    }
+
+    .stats-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+    }
+
+    .stats-icon {
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 82, 212, 0.1);
+      border-radius: 10px;
+      font-size: 26px;
+      color: #0052D4;
+      margin-bottom: 12px;
+    }
+
+    .stats-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    .stats-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-header h2 {
+        font-size: 20px;
+      }
+      .stats-card {
+        padding: 16px;
+      }
+      .stats-value {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<div class="content-wrapper">
+  <div class="container dashboard-wrapper">
+    <div class="dashboard-header">
+      <h2>Welcome, {{ request.user.first_name }} 👋</h2>
+      <p>Here’s a quick summary of your quiz performance.</p>
+    </div>
+
+    <div class="stats-grid">
+      <!-- Total Exams -->
+      <div class="stats-card">
+        <div class="stats-icon"><i class="fas fa-book"></i></div>
+        <div class="stats-title">Total Exams Available</div>
+        <div class="stats-value">{{ total_course }}</div>
+      </div>
+
+      <!-- Total Questions -->
+      <div class="stats-card">
+        <div class="stats-icon" style="color:#4C51BF; background:rgba(76,81,191,0.1);">
+          <i class="fas fa-question-circle"></i>
+        </div>
+        <div class="stats-title">Total Questions</div>
+        <div class="stats-value">{{ total_question }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

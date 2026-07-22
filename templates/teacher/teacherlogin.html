@@ -1,0 +1,165 @@
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Teacher Login — Online Quiz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        --accent: #00bfa6;
+        --card-bg: #ffffffff;
+        --text-dark: #1e293b;
+        --text-muted: #6b7280;
+        --radius: 14px;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        justify-content: center;
+        align-items: center;
+        background: var(--bg-gradient);
+        color: var(--text-dark);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 20px;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        width: 100%;
+        max-width: 420px;
+        padding: 40px 35px;
+        text-align: center;
+        animation: fadeIn 0.4s ease-in;
+      }
+
+      .card h1 {
+        font-size: 26px;
+        margin-bottom: 8px;
+        color: var(--text-dark);
+      }
+
+      .card p {
+        font-size: 15px;
+        color: var(--text-muted);
+        margin-bottom: 28px;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        font-size: 15px;
+        margin-bottom: 18px;
+        transition: 0.2s;
+      }
+
+      .form-control:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(0, 191, 166, 0.2);
+      }
+      
+    .btn-primary {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    color: white;
+    border: 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    border-color: rgba(16,185,129,0.9);
+    }
+
+    .btn-primary:hover {
+    opacity: 0.9;
+    }
+
+      
+
+      .helper {
+        margin-top: 16px;
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      .helper a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .helper a:hover {
+        text-decoration: underline;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-height: 700px) {
+        main {
+          padding-top: 120px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    {% include "quiz/navbar.html" %}
+    <main>
+      <div class="card">
+        <h1 style="color: green;">Teacher Login</h1>
+        <p style="color: green;">Please enter your username and password to continue</p>
+
+        <form method="post" autocomplete="off">
+          {% csrf_token %}
+          {% render_field form.username class="form-control" placeholder="Username" %}
+          {% render_field form.password class="form-control" placeholder="Password" %}
+          <button type="submit" class="btn-primary">Login</button>
+        </form>
+
+        <div class="helper">
+          Not registered yet?
+          <a href="/teacher/teachersignup">Create an account</a>
+        </div>
+      </div>
+    </main>
+    {% include "quiz/footer.html" %}
+  </body>
+</html>

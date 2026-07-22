@@ -1,0 +1,115 @@
+{% extends 'quiz/adminbase.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      padding-top: 50px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .card {
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 12px;
+      padding: 20px;
+      background-color: #fff;
+    }
+
+    .card h6 {
+      text-align: center;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .table th, .table td {
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .table-hover tbody tr:hover {
+      background-color: #f1f3f5;
+      transition: 0.3s;
+    }
+
+    img.profile-pic {
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .btn-primary {
+      background-color: #5c7cfa;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background-color: #4c6ef5;
+    }
+
+    /* Pagination buttons container (future use) */
+    .pagination-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .pagination-container button {
+      margin: 0 5px;
+      border-radius: 6px;
+    }
+
+  </style>
+</head>
+
+<div class="container">
+  <div class="card">
+    <h6>Students</h6>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead class="table-light">
+          <tr>
+            <th>Name</th>
+            <th>Profile Picture</th>
+            <th>View Marks</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in students %}
+          <tr>
+            <td>{{ t.get_name }}</td>
+            <td>
+              <img src="{% static t.profile_pic.url %}" alt="Profile Pic" height="50" width="50" class="profile-pic" />
+            </td>
+            <td>
+              <a class="btn btn-primary btn-sm" href="{% url 'admin-view-marks' t.id %}">
+                <i class="bi bi-eye"></i> View
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Buttons Placeholder -->
+    <div class="pagination-container">
+      <button class="btn btn-outline-primary btn-sm" disabled>Previous</button>
+      <button class="btn btn-outline-primary btn-sm">Next</button>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

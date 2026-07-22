@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Keep existing Bootstrap 4 + jQuery + Popper (no external file changes required) -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+  <!-- Modern font (inline link only) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f1724;
+      --card: #0b1220;
+      --accent: #10b981;
+      --muted: #98a2b3;
+    }
+
+    html, body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin: 0;
+      background: linear-gradient(180deg, #0b1220 0%, #071025 100%);
+      color: #e6eef8;
+    }
+
+    /* Navbar container & look */
+    .bs-example {
+      margin: 0;
+    }
+
+    .navbar-modern {
+      background: linear-gradient(90deg, rgba(2,6,23,0.95), rgba(8,15,28,0.98));
+      box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+      padding: 0.35rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .navbar-brand {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #ffffff !important;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #22c55e, #059669);
+      font-weight: 800;
+      color: white;
+      box-shadow: 0 6px 16px rgba(6,95,70,0.12);
+      font-size: 16px;
+    }
+
+    /* nav links */
+    .navbar-nav .nav-link {
+      color: #cfe9e0 !important;
+      padding: .6rem 0.9rem;
+      border-radius: 8px;
+      transition: all .18s ease;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link:focus {
+      background: rgba(255,255,255,0.04);
+      color: #ffffff !important;
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .navbar-nav .nav-item + .nav-item {
+      margin-left: 6px;
+    }
+
+    /* right-side small items */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-outline-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.06);
+      color: #dbeef2;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all .16s ease;
+    }
+
+    .btn-outline-ghost:hover {
+      background: rgba(16,185,129,0.08);
+      border-color: rgba(16,185,129,0.18);
+      color: #dffcf0;
+      transform: translateY(-2px);
+    }
+
+    .navbar-toggler {
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.02);
+      padding: .25rem .6rem;
+      border-radius: 8px;
+    }
+
+    .navbar-toggler:focus {
+      outline: none;
+      box-shadow: 0 6px 18px rgba(16,185,129,0.08);
+    }
+
+    /* small badges / muted text */
+    .nav-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1;
+      margin-top: -2px;
+      font-weight: 500;
+    }
+
+    /* Active link style (server can add 'active' class as needed) */
+    .nav-item .active, .nav-item .nav-link.active {
+      background: linear-gradient(90deg, rgba(16,185,129,0.12), rgba(16,185,129,0.06));
+      color: #dffcf0 !important;
+      border-left: 3px solid rgba(16,185,129,0.9);
+      padding-left: 0.6rem;
+    }
+
+    /* responsive spacing adjustments */
+    @media (max-width: 767.98px) {
+      .nav-right { gap: 6px; }
+      .brand-logo { width: 38px; height: 38px; font-size: 15px; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="bs-example">
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top navbar-modern">
+      <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand" href="/">
+          <span class="brand-logo">QZ</span>
+          <div style="line-height:1;">
+            <div style="font-family:'Comic Sans MS', cursive; font-size:18px; margin-bottom:0;">Online Quiz</div>
+            <span class="nav-sub">Interactive quizzes for everyone</span>
+          </div>
+        </a>
+
+        <!-- Toggler -->
+        <button class="navbar-toggler" type="button" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" data-toggle="collapse" data-target="#navbarCollapse">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Links -->
+        <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+          <!-- left nav -->
+          <div class="navbar-nav align-items-center">
+            <a href="/" class="nav-item nav-link">Home</a>
+            <a href="/teacher/teacherclick" class="nav-item nav-link">Teacher</a>
+            <a href="/student/studentclick" class="nav-item nav-link">Student</a>
+            <a href="/adminclick" class="nav-item nav-link">Admin</a>
+          </div>
+
+          <!-- right nav -->
+          <div class="navbar-nav nav-right align-items-center">
+            <a href="/aboutus" class="nav-item nav-link">About Us</a>
+            <a href="/contactus" class="nav-item nav-link">Contact Us</a>
+
+            <!-- example small action button - safe to keep; you can remove if not required -->
+            <a href="/" class="btn btn-outline-ghost ml-2 d-none d-md-inline">Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- small spacer so page content isn't hidden under fixed navbar -->
+  <div style="height:72px;"></div>
+</body>
+
+</html>

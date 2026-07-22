@@ -1,0 +1,110 @@
+{% extends 'quiz/adminbase.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  
+  <style>
+    body {
+      background-color: #f4f6f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+      margin-top: 80px;
+    }
+
+    h6 {
+      text-align: center;
+      font-weight: 600;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .table thead th {
+      background: linear-gradient(45deg, #667eea, #4C51BF);
+      color: #fff;
+      text-align: center;
+    }
+
+    .table tbody td {
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .table tbody tr:hover {
+      background-color: #e2e6ea;
+      transition: background 0.3s;
+    }
+
+    .profile-pic {
+      border-radius: 50%;
+      height: 50px;
+      width: 50px;
+      object-fit: cover;
+    }
+
+    .btn i {
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .table-responsive {
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+
+<div class="container">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h6 class="mb-0">Students</h6>
+    </div>
+    <div class="card-body table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Profile Picture</th>
+            <th>Mobile</th>
+            <th>Address</th>
+            <th>Update</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in students %}
+          <tr>
+            <td>{{ t.get_name }}</td>
+            <td>
+              <img src="{% static t.profile_pic.url %}" alt="Profile Pic" class="profile-pic" />
+            </td>
+            <td>{{ t.mobile }}</td>
+            <td>{{ t.address }}</td>
+            <td>
+              <a class="btn btn-primary btn-sm" href="{% url 'update-student' t.id %}">
+                <i class="fas fa-edit"></i>
+              </a>
+            </td>
+            <td>
+              <a class="btn btn-danger btn-sm" href="{% url 'delete-student' t.id %}">
+                <i class="fas fa-trash-alt"></i>
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+{% endblock content %}

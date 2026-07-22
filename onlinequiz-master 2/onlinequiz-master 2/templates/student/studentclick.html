@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Student — Online Quiz</title>
+
+  <!-- Modern font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --accent:#0ea5a4;
+      --accent-2:#059669;
+      --muted:#6b7280;
+      --radius:12px;
+      --shadow: 0 10px 30px rgba(11,22,40,0.06);
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#f7fbfc 0%, #eef5f9 100%);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* ensure navbar include (fixed-top) doesn't overlap content */
+    .page-top-spacer{ height:82px; }
+
+    .student-hero{
+      max-width:1000px;
+      margin: 18px auto;
+      padding: 26px;
+      background: linear-gradient(180deg, rgba(149, 212, 94, 0.96), rgba(146, 235, 118, 0.98));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display:flex;
+      gap:20px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .hero-left{ flex:1 1 480px; min-width:260px; }
+    .hero-right{ flex:0 0 300px; min-width:220px; text-align:center; }
+
+    .kicker{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(16,185,129,0.08);
+      color: #065f46;
+      font-weight:700;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+
+    h1{ margin:6px 0 10px; font-size:28px; }
+    p.lead{ margin:0 0 14px; color:var(--muted); font-size:15px; }
+
+    .cta-group{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+    .btn-primary-cta{
+      background: linear-gradient(90deg,var(--accent), var(--accent-2));
+      color:white;
+      border:0;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+    .btn-ghost{
+      background:transparent;
+      border:1px solid rgba(15,23,36,0.06);
+      color:var(--muted);
+      padding:9px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      display:inline-block;
+      font-weight:600;
+    }
+
+    .info-box{
+      background:linear-gradient(180deg,#ffffff,#f8fdff);
+      padding:12px;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(9,20,40,0.04);
+      border:1px solid rgba(12,17,23,0.03);
+      text-align:left;
+    }
+
+    .feature-list{ margin:12px 0 0 0; padding:0; list-style:none; color:var(--muted); }
+    .feature-list li{ margin:8px 0; display:flex; gap:10px; align-items:center; }
+
+    .center-sm { text-align:center; }
+
+    @media (max-width:720px){
+      .student-hero{ padding:18px; }
+      h1{ font-size:22px; }
+      .page-top-spacer{ height:92px; }
+      .center-sm { text-align:center; width:100%; }
+    }
+  </style>
+</head>
+
+<body>
+  {% include "quiz/navbar.html" %}
+  <div class="page-top-spacer"></div>
+
+  <main role="main" class="container" style="max-width:1000px;padding:0 12px;">
+    <section class="student-hero" aria-labelledby="student-hero-title">
+      <div class="hero-left">
+        <div class="kicker">For Learners</div>
+        <h1 id="student-hero-title">Hello, Student — start improving with quick quizzes</h1>
+        <p>Take curated quizzes across topics, track your progress, and identify strengths & weaknesses. Perfect for exam prep, revision, or casual learning.</p>
+
+        <div class="cta-group">
+          <a href="studentsignup" class="btn-primary-cta">Create Your Account</a>
+          <a href="studentlogin" class="btn-primary-cta">Login</a>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="info-box">
+            <strong style="display:block;margin-bottom:8px;">Student perks</strong>
+            <ul class="feature-list">
+              <li>📝 Unlimited practice attempts</li>
+              <li>📊 Progress reports and analytics</li>
+              <li>🏆 Badges & leaderboards for motivation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right center-sm" aria-hidden="true">
+        <!-- small illustrative SVG -->
+        <svg width="160" height="160" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="sg" x1="0" x2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.98"/>
+              <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.98"/>
+            </linearGradient>
+          </defs>
+          <rect rx="18" width="200" height="200" fill="url(#sg)"></rect>
+          <g transform="translate(28,36)" fill="#fff" opacity="0.98">
+            <rect x="6" y="6" width="108" height="12" rx="6" />
+            <rect x="6" y="30" width="108" height="10" rx="5" />
+            <rect x="6" y="50" width="72" height="10" rx="5" />
+            <circle cx="150" cy="56" r="24" fill="rgba(255,255,255,0.18)"/>
+            <text x="142" y="62" font-size="18" fill="#fff" font-weight="700">S</text>
+          </g>
+        </svg>
+
+        <div style="margin-top:10px;color:var(--muted);font-size:14px;">Join thousands of students getting better every day</div>
+      </div>
+    </section>
+
+    <div style="height:26px;"></div>
+  </main>
+
+  {% include "quiz/footer.html" %}
+</body>
+
+</html>

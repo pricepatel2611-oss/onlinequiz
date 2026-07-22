@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>Teacher Dashboard | Online Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: #f4f7fb;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 60px;
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .left_area h3 {
+      color: #fff;
+      position: absolute;
+      font-size: 30px;
+      top: 13px;
+      right: 700px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .logout_btn {
+      position: absolute;  
+      top: 15px;
+      right: 20px;
+      background: #fff;
+      color: #dd2476;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .logout_btn:hover {
+      background: #f2f2f2;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      width: 250px;
+      height: calc(100% - 60px);
+      background: #fff;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+      padding-top: 30px;
+      transition: left 0.4s ease;
+      border-right: 1px solid #eee;
+    }
+
+    .sidebar .profile_image {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      border: 3px solid #dd2476;
+    }
+
+    .sidebar h4 {
+      color: #333;
+      margin: 5px 0 0;
+    }
+    .sidebar h6 {
+      color: #777;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      color: #333;
+      text-decoration: none;
+      padding: 12px 25px;
+      margin: 5px 15px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar a i {
+      margin-right: 12px;
+      color: #dd2476;
+      width: 20px;
+      text-align: center;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: #dd2476;
+      color: #fff;
+    }
+    .sidebar a:hover i,
+    .sidebar a.active i {
+      color: #fff;
+    }
+
+    /* Sidebar collapse toggle */
+    #check {
+      display: none;
+    }
+    label #sidebar_btn {
+      font-size: 22px;
+      position: absolute;  
+      top: 15px;
+      left: 20px;
+      color: #fff;
+      cursor: pointer;
+      margin-right: 15px;
+    }
+    label #sidebar_btn:hover {
+      color: #ffe3f0;
+    }
+    #check:checked ~ .sidebar {
+      left: -250px;
+    }
+
+    /* Content */
+    .content {
+      flex: 1;
+      margin-left: 250px;
+      padding: 100px 30px 20px;
+      background: #f4f7fb;
+      display: flex;
+      flex-direction: column;
+      transition: margin-left 0.4s ease;
+    }
+    #check:checked ~ .content {
+      margin-left: 0;
+    }
+
+    .main-content {
+      flex: 1; /* pushes footer down */
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 20px;
+      color: #888;
+      font-size: 14px;
+      background: #fff;
+      border-top: 1px solid #eee;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        left: -250px;
+      }
+      #check:checked ~ .sidebar {
+        left: 0;
+      }
+      .content {
+        margin-left: 0;
+        padding: 90px 20px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <input type="checkbox" id="check">
+
+  <!-- Header -->
+  <header>
+    <label for="check"><i class="fas fa-bars" id="sidebar_btn"></i></label>
+    <div class="left_area"><h3>Online Quiz</h3></div>
+    <div class="right_area"><a href="/logout" class="logout_btn">Logout</a></div>
+  </header>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <center>
+      <img src="{% static 'image/teacher.png' %}" class="profile_image" alt="Teacher">
+      <h4>{{ request.user.first_name }}</h4>
+      <h6>( Teacher )</h6>
+    </center>
+
+    <a href="/teacher/teacher-dashboard" class="active"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+    <a href="/teacher/teacher-exam"><i class="fas fa-book"></i><span>Exam</span></a>
+    <a href="/teacher/teacher-question"><i class="fas fa-question-circle"></i><span>Questions</span></a>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="main-content">
+      {% block content %}
+      {% endblock content %}
+    </div>
+
+    <!-- Footer -->
+    {% include "quiz/footer.html" %}
+  </div>
+
+</body>
+</html>

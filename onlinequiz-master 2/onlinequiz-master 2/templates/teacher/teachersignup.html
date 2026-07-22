@@ -1,0 +1,229 @@
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>Teacher Signup — Online Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Optional modern font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --accent:#10b981;
+      --muted:#6b7280;
+      --radius:12px;
+      --shadow: 0 12px 30px rgba(11,22,40,0.06);
+      --navbar-height:72px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#f7fbfc 0%, #dfeb74ff 100%);
+      color:#dfeb74ff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .page-top-spacer { height: var(--navbar-height); }
+
+    .container {
+      max-width:960px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+      background-color: #f4f086ff;
+      border:1px solid rgba(12,17,23,0.03);
+    }
+
+    .card-header {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .brand {
+      width:48px;height:48px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--accent), #06b6d4);font-weight:800;color:white;font-size:16px;
+    }
+    .card-title {
+      margin:0;
+      font-size:20px;
+      font-weight:700;
+    }
+    .card-sub {
+      margin:0;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    form { margin-top:10px; }
+
+    .grid {
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:14px;
+      align-items:start;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    label {
+      display:block;
+      margin-bottom:6px;
+      font-weight:600;
+      font-size:14px;
+      color:#0f1724;
+    }
+
+    .form-control {
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid rgba(15,23,36,0.06);
+      background:transparent;
+      font-size:14px;
+      box-sizing:border-box;
+      outline:none;
+      transition:all .14s ease;
+    }
+    .form-control:focus{
+      box-shadow:0 8px 22px rgba(16,185,129,0.06);
+      border-color: rgba(16,185,129,0.9);
+    }
+
+    .helper { font-size:13px; color:var(--muted); margin-top:6px; }
+
+    .btn-primary {
+      background: linear-gradient(90deg,var(--accent), #059669);
+      color:white;
+      border:0;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:15px;
+    }
+
+    .errors {
+      margin:10px 0;
+      padding:10px;
+      border-radius:8px;
+      background: rgba(255,80,80,0.06);
+      color:#b00020;
+      border:1px solid rgba(255,80,80,0.08);
+      font-size:14px;
+    }
+
+    .field-error {
+      margin-top:6px;
+      color:#b00020;
+      font-size:13px;
+    }
+
+    /* small screens */
+    @media (max-width:800px){
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  {% include "quiz/navbar.html" %}
+  <div class="page-top-spacer"></div>
+
+  <main class="container">
+    <section class="card" aria-labelledby="teacher-signup-title">
+      <div class="card-header">
+        <div class="brand">T</div>
+       <div>
+        <h1 id="teacher-signup-title" class="card-title" style="color: green;">Teacher Sign Up</h1>
+        <div class="card-sub" style="color: lightgreen;">Create your teacher account to add courses, exams and questions</div>
+      </div>
+      </div>
+
+      <form method="POST" autocomplete="off" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        {% if userForm.non_field_errors or teacherForm.non_field_errors %}
+          <div class="errors" role="alert">
+            {% for e in userForm.non_field_errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
+            {% for e in teacherForm.non_field_errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="grid">
+          <!-- Username -->
+          <div>
+            <label for="id_username">Username</label>
+            {% render_field userForm.username|attr:'required:true' class="form-control" placeholder="username" %}
+            {% if userForm.username.errors %}<div class="field-error">{% for e in userForm.username.errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label for="id_password">Password</label>
+            {% render_field userForm.password|attr:'required:true' class="form-control" placeholder="password" %}
+            {% if userForm.password.errors %}<div class="field-error">{% for e in userForm.password.errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+          </div>
+
+          <!-- First Name -->
+          <div>
+            <label for="id_first_name">First Name</label>
+            {% render_field userForm.first_name|attr:'required:true' class="form-control" placeholder="First Name" %}
+            {% if userForm.first_name.errors %}<div class="field-error">{% for e in userForm.first_name.errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+          </div>
+
+          <!-- Last Name -->
+          <div>
+            <label for="id_last_name">Last Name</label>
+            {% render_field userForm.last_name|attr:'required:true' class="form-control" placeholder="Last Name" %}
+            {% if userForm.last_name.errors %}<div class="field-error">{% for e in userForm.last_name.errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+          </div>
+
+          <!-- Mobile -->
+          <div>
+            <label for="id_mobile">Mobile</label>
+            {% render_field teacherForm.mobile|attr:'required:true' class="form-control" placeholder="Mobile" %}
+            {% if teacherForm.mobile.errors %}<div class="field-error">{% for e in teacherForm.mobile.errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+          </div>
+
+          <!-- Address -->
+          <div>
+            <label for="id_address">Address</label>
+            {% render_field teacherForm.address|attr:'required:true' class="form-control" placeholder="Address" %}
+            {% if teacherForm.address.errors %}<div class="field-error">{% for e in teacherForm.address.errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+          </div>
+
+          <!-- Profile Picture (full width) -->
+          <div class="full">
+            <label for="id_profile_pic">Profile Picture</label>
+            {% render_field teacherForm.profile_pic|attr:'required:true' class="form-control" %}
+            <div class="helper">Accepted: JPG, PNG. Max file size checked server-side.</div>
+            {% if teacherForm.profile_pic.errors %}<div class="field-error">{% for e in teacherForm.profile_pic.errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+          </div>
+
+          <!-- Submit (full width) -->
+          <div class="full" style="display:flex;justify-content:flex-start;gap:12px;align-items:center;">
+            <button type="submit" class="btn-primary">Sign Up</button>
+            <div class="helper">Already have an account? <a href="/teacher/teacherlogin">Login</a></div>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  {% include "quiz/footer.html" %}
+</body>
+</html>
